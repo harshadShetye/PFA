@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Paisa — Full Prototype</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+
+<body>
+    <div class="pbar">
+        <div class="pfill" id="pf" style="width:4%"></div>
+    </div>
+    <!-- BOTTOM SHEET (global) -->
+    <div class="ovl" id="ovl" onclick="closeSh()"></div>
+    <div class="bsh" id="bsh">
+        <div class="bsh-hdl"></div>
+        <div class="bsh-hdr"><span class="bsh-ttl" id="bshTitle">Select category</span><span class="bsh-cl" onclick="closeSh()">×</span></div>
+        <div class="bsh-txn" id="bshTxn" style="margin:12px 16px 0;background:#f5f5f5;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;display:none"></div>
+        <div class="cat-grid">
+            <div class="co" onclick="closeSh()"><span class="cem">↕️</span><span class="cnm">Transfer</span></div>
+            <div class="co" onclick="closeSh()"><span class="cem">🛒</span><span class="cnm">Groceries</span></div>
+            <div class="co" onclick="closeSh()"><span class="cem">🍔</span><span class="cnm">Food & Dining</span></div>
+            <div class="co" onclick="closeSh()"><span class="cem">👕</span><span class="cnm">Shopping</span></div>
+            <div class="co" onclick="closeSh()"><span class="cem">🚗</span><span class="cnm">Transport</span></div>
+            <div class="co" onclick="closeSh()"><span class="cem">💊</span><span class="cnm">Health</span></div>
+            <div class="co" onclick="closeSh()"><span class="cem">🎉</span><span class="cnm">Entertainment</span></div>
+            <div class="co" onclick="closeSh()"><span class="cem">📦</span><span class="cnm">Other</span></div>
+        </div>
+    </div>
+    <!-- DELETE DIALOG (global) -->
+    <div class="dialog-ovl" id="dlgOvl">
+        <div class="dialog">
+            <div class="dialog-ico">🗑️</div>
+            <div class="dialog-ttl">Delete this transaction?</div>
+            <div class="dialog-desc">Zomato · ₹320 will be permanently removed. This cannot be undone.</div>
+            <div class="dialog-acts">
+                <div class="dialog-confirm" onclick="closeDialog()"><span class="dialog-confirm-lbl">Yes, delete it</span></div>
+                <div class="dialog-cancel" onclick="closeDialog()"><span class="dialog-cancel-lbl">Cancel</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="screens" id="screens">
+        <!-- ══ S01 SIGN UP ══ -->
+        <div class="screen active" id="s1">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="logo-area">
+                <div class="app-logo">P</div>
+                <div class="app-name">Paisa</div>
+            </div>
+            <div class="hero" style="padding-top:24px">
+                <div class="h1">Take control of your money</div>
+                <div class="sub">Enter your phone number to get started. No passwords needed.</div>
+            </div>
+            <div class="fsec">
+                <div class="fg">
+                    <div class="flbl">Phone number</div>
+                    <div class="crow">
+                        <div class="cc">🇮🇳 +91</div>
+                        <div class="finp-f" style="flex:1">98765 XXXXX</div>
+                    </div>
+                    <div style="font-size:12px;color:#aaa;margin-top:4px">We'll send you a verification code</div>
+                </div>
+            </div>
+            <div class="grow"></div>
+            <div class="cta">
+                <div class="btn btn-dark" onclick="go(2)"><span class="btn-dark-lbl">Send OTP</span></div>
+                <div class="divl"></div>
+                <div class="terms-txt">By continuing you agree to our Terms of Service and Privacy Policy</div>
+                <div class="login-lnk">Already have an account? <b onclick="go(2)">Login</b></div>
+            </div>
+        </div>
+        <!-- ══ S02 OTP ══ -->
+        <div class="screen" id="s2">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="tnav">
+                <div class="back-btn" onclick="goBack()"><span class="bico">‹</span> Back</div>
+            </div>
+            <div class="hero">
+                <div class="h1">Enter verification code</div>
+                <div class="sub">We sent a 4-digit code to +91 98765 XXXXX</div>
+            </div>
+            <div class="otp-row">
+                <input class="ob fi" maxlength="1" type="tel" value="4">
+                <input class="ob fi" maxlength="1" type="tel" value="2">
+                <input class="ob fi" maxlength="1" type="tel" value="1">
+                <input class="ob fi" maxlength="1" type="tel" value="9">
+            </div>
+            <div class="resend-area">
+                <div class="rtmr">Resend code in 0:18</div>
+                <div class="rlnk">Resend OTP</div>
+            </div>
+            <div class="grow"></div>
+            <div class="cta" style="padding-top:0">
+                <div class="btn btn-dark" onclick="go(3)"><span class="btn-dark-lbl">Verify</span></div>
+            </div>
+            <div style="padding:0 16px 12px;font-size:14px;color:#aaa">Wrong number? <span style="color:#555;font-weight:500;text-decoration:underline;cursor:pointer" onclick="goBack()">Change number</span></div>
+        </div>
+        <!-- ══ S03 SMS PERMISSION ══ -->
+        <div class="screen" id="s3">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="illus"><span class="illus-ico">📨</span>
+                <div class="illus-lbl">Illustration — hi-fi stage</div>
+            </div>
+            <div class="hero" style="padding-top:20px">
+                <div class="h1">We read your SMS to track transactions</div>
+                <div class="sub">Automatically detect salary, bills, and purchases.</div>
+            </div>
+            <div class="rlist">
+                <div class="ritem">
+                    <div class="rico">₹</div>
+                    <div>
+                        <div class="rname">UPI transactions</div>
+                        <div class="rsub">PhonePe, GPay, Paytm</div>
+                    </div>
+                </div>
+                <div class="ritem">
+                    <div class="rico">💳</div>
+                    <div>
+                        <div class="rname">Credit card spends</div>
+                        <div class="rsub">Bank transaction alerts</div>
+                    </div>
+                </div>
+                <div class="ritem">
+                    <div class="rico">🏦</div>
+                    <div>
+                        <div class="rname">Salary credits</div>
+                        <div class="rsub">Monthly salary deposits</div>
+                    </div>
+                </div>
+            </div>
+            <div class="rvoke"><span style="font-size:18px;flex-shrink:0">🔒</span>
+                <div class="rvtxt"><b>Revoke anytime</b> in Settings. We never share your SMS data.</div>
+            </div>
+            <div class="grow"></div>
+            <div class="cta">
+                <div class="btn btn-dark" onclick="go(4)"><span class="btn-dark-lbl">Allow SMS access</span></div>
+                <div class="link-btn" onclick="go(5)">I'll import manually instead</div>
+                <div style="font-size:12px;color:#ccc">Manual import takes 2–3 minutes</div>
+            </div>
+        </div>
+        <!-- ══ S04 NAME ══ -->
+        <div class="screen" id="s4">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="tnav">
+                <div class="back-btn" onclick="goBack()"><span class="bico">‹</span> Back</div>
+            </div>
+            <div class="hero">
+                <div class="h1">What should we call you?</div>
+                <div class="sub">We'll use your name to personalise your experience.</div>
+            </div>
+            <div class="fsec">
+                <div class="fg">
+                    <div class="flbl">First name</div>
+                    <div class="finp-f">Raj</div>
+                </div>
+            </div>
+            <div class="grow"></div>
+            <div class="cta">
+                <div class="btn btn-dark" onclick="go(6)"><span class="btn-dark-lbl">Continue</span></div>
+            </div>
+        </div>
+        <!-- ══ S05 MANUAL IMPORT ══ -->
+        <div class="screen" id="s5">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="tnav">
+                <div class="back-btn" onclick="goBack()"><span class="bico">‹</span> Back</div>
+                <div class="skip-btn" onclick="go(6)">Skip</div>
+            </div>
+            <div class="hero">
+                <div class="h1">Import your transactions</div>
+                <div class="sub">Upload bank statements or add transactions manually.</div>
+            </div>
+            <div style="padding:20px 16px 0;flex-shrink:0">
+                <div style="border:2px dashed #ccc;border-radius:18px;padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;background:#fafafa">
+                    <span style="font-size:36px">📄</span>
+                    <div style="font-size:15px;font-weight:600;color:#333">Tap to upload a statement</div>
+                    <div style="font-size:12px;color:#aaa;text-align:center">PDF format · All major Indian banks</div>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:20px 16px 0;flex-shrink:0">
+                <div style="flex:1;height:1px;background:#e8e8e8"></div><span style="font-size:12px;color:#aaa;font-weight:500">OR</span>
+                <div style="flex:1;height:1px;background:#e8e8e8"></div>
+            </div>
+            <div style="margin:14px 16px 0;border:1.5px solid #e0e0e0;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center;cursor:pointer;flex-shrink:0" onclick="go(6)">
+                <div style="width:42px;height:42px;background:#f0f0f0;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0">✏️</div>
+                <div style="flex:1">
+                    <div style="font-size:16px;font-weight:700;color:#222;margin-bottom:3px">Add manually</div>
+                    <div style="font-size:13px;color:#888">Enter salary, bills and transactions</div>
+                </div>
+                <span style="font-size:22px;color:#ccc">›</span>
+            </div>
+            <div class="grow"></div>
+            <div class="cta">
+                <div class="btn btn-dark" onclick="go(6)"><span class="btn-dark-lbl">Continue</span></div>
+            </div>
+        </div>
+        <!-- ══ S06 SALARY ══ -->
+        <div class="screen" id="s6">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="hero" style="padding-top:40px">
+                <div class="eyebrow">We found your salary, Raj</div>
+                <div class="h1">Is this your monthly salary?</div>
+                <div class="sub">Detected from your recent bank credits.</div>
+            </div>
+            <div class="sal-card">
+                <div class="sal-lbl">Monthly Salary</div>
+                <div class="sal-amt">₹50,000</div>
+                <div class="sal-meta">Credited on 2nd May 2026</div>
+                <div class="sal-src">NEFT · HDFC Bank</div>
+                <div class="emp-badge">🏢 ABC PVT LTD</div>
+            </div>
+            <div style="padding:12px 16px 0;flex-shrink:0">
+                <div style="font-size:14px;font-weight:500;color:#555;text-decoration:underline;cursor:pointer">This looks wrong — let me correct it</div>
+            </div>
+            <div class="usage-sec">
+                <div class="uttl">What we use this for</div>
+                <div class="urow"><span class="udot"></span>Calculating your monthly remaining balance</div>
+                <div class="urow"><span class="udot"></span>Showing spending as a % of salary</div>
+                <div class="urow"><span class="udot"></span>Detecting your end-of-month surplus</div>
+            </div>
+            <div class="grow"></div>
+            <div class="cta">
+                <div class="btn btn-dark" onclick="go(7)"><span class="btn-dark-lbl">Yes, that's my salary</span></div>
+            </div>
+        </div>
+        <!-- ══ S07 RECURRING ══ -->
+        <div class="screen" id="s7">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="tnav">
+                <div class="back-btn" onclick="goBack()"><span class="bico">‹</span> Back</div>
+                <div class="skip-btn" onclick="go(9)">Skip</div>
+            </div>
+            <div class="hero">
+                <div class="h1">We found your recurring payments</div>
+                <div class="sub">Remove anything that isn't correct.</div>
+            </div>
+            <div class="pay-sec">
+                <div class="sec-lbl2">Detected payments</div>
+                <div class="pcrd">
+                    <div class="pico">📱</div>
+                    <div class="pinfo">
+                        <div class="pname">Airtel Family Plan</div>
+                        <div class="pmeta2">Subscriptions · Monthly</div>
+                    </div><span class="pamt">₹1,000</span>
+                </div>
+                <div class="pcrd">
+                    <div class="pico">🎬</div>
+                    <div class="pinfo">
+                        <div class="pname">Hotstar</div>
+                        <div class="pmeta2">Annual · ₹125/mo avg</div>
+                    </div><span class="pamt">₹1,499/yr</span>
+                </div>
+                <div class="pcrd">
+                    <div class="pico">📦</div>
+                    <div class="pinfo">
+                        <div class="pname">Amazon Prime</div>
+                        <div class="pmeta2">Annual · ₹125/mo avg</div>
+                    </div><span class="pamt">₹1,499/yr</span>
+                </div>
+                <div class="pcrd">
+                    <div class="pico">🛵</div>
+                    <div class="pinfo">
+                        <div class="pname">Scooty fuel</div>
+                        <div class="pmeta2">Transport · avg</div>
+                    </div><span class="pamt">~₹600</span>
+                </div>
+            </div>
+            <div class="total-row"><span class="tlbl">Total / month</span><span class="tamt">~₹1,850</span></div>
+            <div class="add-missed">
+                <div class="am-lnk" onclick="go(8)">＋ Add a payment we missed</div>
+            </div>
+            <div class="grow"></div>
+            <div class="cta">
+                <div class="btn btn-dark" onclick="go(9)"><span class="btn-dark-lbl">Yes, these look correct</span></div>
+            </div>
+        </div>
+        <!-- ══ S08 ADD EXPENSE ══ -->
+        <div class="screen" id="s8">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="tnav">
+                <div class="back-btn" onclick="goBack()"><span class="bico">‹</span> Back</div>
+                <div class="skip-btn" onclick="go(9)">Skip</div>
+            </div>
+            <div class="hero">
+                <div class="h1">Any recurring monthly expenses?</div>
+                <div class="sub">Add rent, EMIs, or any fixed recurring expense.</div>
+            </div>
+            <div style="margin:20px 16px 0;background:#f5f5f5;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;flex-shrink:0">
+                <div class="fg">
+                    <div class="flbl">Expense name</div>
+                    <div class="finp-e">e.g. House rent, Scooty EMI</div>
+                </div>
+                <div class="fg">
+                    <div class="flbl">Category</div>
+                    <div class="finp-e" onclick="openSh()">Select category</div>
+                </div>
+                <div class="fg">
+                    <div class="flbl">Monthly amount</div>
+                    <div class="amt-e">
+                        <div class="apfx-e">₹</div>
+                        <div class="ival-e">Enter amount</div>
+                    </div>
+                </div>
+                <div class="btn btn-off"><span class="btn-off-lbl">Add expense</span></div>
+            </div>
+            <div class="grow"></div>
+            <div class="cta" style="padding-top:16px">
+                <div class="btn btn-dark" onclick="go(9)"><span class="btn-dark-lbl">Continue</span></div>
+            </div>
+        </div>
+        <!-- ══ S09 CATEGORISE ══ -->
+        <div class="screen" id="s9">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="tnav">
+                <div class="back-btn" onclick="goBack()"><span class="bico">‹</span> Back</div>
+                <div class="skip-btn" onclick="go(10)">Skip</div>
+            </div>
+            <div class="hero">
+                <div class="h1">Help us sort a few transactions</div>
+                <div class="sub">Tap each one to assign a category.</div>
+            </div>
+            <div style="padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0">
+                <span style="font-size:14px;font-weight:500;color:#555">0 of 5 categorised</span>
+                <div style="display:flex;gap:5px">
+                    <div style="width:18px;height:9px;background:#888;border-radius:5px"></div>
+                    <div style="width:9px;height:9px;background:#e0e0e0;border-radius:50%"></div>
+                    <div style="width:9px;height:9px;background:#e0e0e0;border-radius:50%"></div>
+                    <div style="width:9px;height:9px;background:#e0e0e0;border-radius:50%"></div>
+                    <div style="width:9px;height:9px;background:#e0e0e0;border-radius:50%"></div>
+                </div>
+            </div>
+            <div style="padding:0 16px;display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+                <div class="txn-card" onclick="openSh()">
+                    <div class="tico">💸</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">UPI · 98765XXXXX</span><span class="ta">₹2,500</span></div>
+                        <div class="tbot"><span class="tmeta">Today · UPI</span><span class="ctag u">Uncategorised</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="openSh()">
+                    <div class="tico">🛒</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Fresh Mart Super</span><span class="ta">₹850</span></div>
+                        <div class="tbot"><span class="tmeta">Yesterday · UPI</span><span class="ctag u">Uncategorised</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="openSh()">
+                    <div class="tico">🏋️</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Decathlon</span><span class="ta">₹3,200</span></div>
+                        <div class="tbot"><span class="tmeta">12 May · Credit card</span><span class="ctag u">Uncategorised</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="openSh()">
+                    <div class="tico">💸</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">UPI · 77654XXXXX</span><span class="ta">₹200</span></div>
+                        <div class="tbot"><span class="tmeta">11 May · UPI</span><span class="ctag u">Uncategorised</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="openSh()">
+                    <div class="tico">🍔</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Swiggy</span><span class="ta">₹420</span></div>
+                        <div class="tbot"><span class="tmeta">11 May · UPI</span><span class="ctag u">Uncategorised</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="grow"></div>
+            <div class="cta">
+                <div class="btn btn-dark" onclick="go(10)"><span class="btn-dark-lbl">Continue</span></div>
+            </div>
+        </div>
+        <!-- ══ S10 FIRST VALUE ══ -->
+        <div class="screen" id="s10">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="hero" style="padding-top:32px">
+                <div class="eyebrow">Onboarding complete</div>
+                <div class="h1">Here's your month so far, Raj</div>
+            </div>
+            <div class="sum-card">
+                <div class="nr">
+                    <div class="nb">
+                        <div class="nl">Salary</div>
+                        <div class="nv">₹50,000</div>
+                    </div>
+                    <div class="nb right">
+                        <div class="nl">Remaining</div>
+                        <div class="nv">₹31,200</div>
+                    </div>
+                </div>
+                <div class="pbar-bg">
+                    <div class="pbar-fill" style="width:38%"></div>
+                </div>
+                <div class="pmr"><span class="pmtxt">Spent ₹18,800</span><span class="days-badge">14 days left in May</span></div>
+            </div>
+            <div class="sctx">
+                <div class="ctx-row"><span class="ctx-lbl">Days elapsed</span><span class="ctx-val">17 of 31 days</span></div>
+                <div class="ctx-div"></div>
+                <div class="ctx-row"><span class="ctx-lbl">Spent so far</span><span class="ctx-val">₹18,800</span></div>
+                <div class="ctx-div"></div>
+                <div class="ctx-row"><span class="ctx-lbl">Daily average</span><span class="ctx-val">₹1,106 / day</span></div>
+            </div>
+            <div class="icards">
+                <div class="icard">
+                    <div class="iclbl">Top spend</div>
+                    <div class="icval">Food & Dining</div>
+                    <div class="icsub">₹4,800 this month</div>
+                </div>
+                <div class="icard">
+                    <div class="iclbl">Auto-categorised</div>
+                    <div class="icval">38 of 42</div>
+                    <div class="icsub">transactions sorted</div>
+                </div>
+            </div>
+            <div class="surp-blk">
+                <div class="srey">At your current spend rate</div>
+                <div class="sramt">₹31,200</div>
+                <div class="srsub">could stay in your account — with 14 days still to go.</div>
+            </div>
+            <div class="wntxt">New transactions tracked automatically. Uncategorised ones appear on your dashboard.</div>
+            <div class="grow"></div>
+            <div class="cta">
+                <div class="btn btn-dark" onclick="go(11)"><span class="btn-dark-lbl">Take me to my dashboard</span></div>
+            </div>
+        </div>
+        <!-- ══ S11 HOME ACTIVE ══ -->
+        <div class="screen" id="s11">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="home-header">
+                <div class="greeting">Good morning, Raj 👋</div>
+                <div class="profile-circle" onclick="go(22)">R</div>
+            </div>
+            <div class="sum-card">
+                <div class="nr">
+                    <div class="nb">
+                        <div class="nl">Salary</div>
+                        <div class="nv">₹50,000</div>
+                    </div>
+                    <div class="nb right">
+                        <div class="nl">Remaining</div>
+                        <div class="nv">₹31,200</div>
+                    </div>
+                </div>
+                <div class="pbar-bg">
+                    <div class="pbar-fill" style="width:38%"></div>
+                </div>
+                <div class="pmr"><span class="pmtxt">Spent ₹18,800</span><span class="days-badge">14 days left in May</span></div>
+            </div>
+            <div class="section" style="padding-top:16px">
+                <div class="sec-hdr"><span class="sec-title">Categorise transactions</span><span class="sec-action" onclick="go(13)">View all ›</span></div>
+                <div class="txn-card" onclick="openSh()">
+                    <div class="tico">💸</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">UPI · 98765XXXXX</span><span class="ta">₹2,500</span></div>
+                        <div class="tbot"><span class="tmeta">Today · UPI</span><span class="ctag u">Uncategorised</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="openSh()">
+                    <div class="tico">🏋️</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Decathlon</span><span class="ta">₹3,200</span></div>
+                        <div class="tbot"><span class="tmeta">12 May · Credit card</span><span class="ctag u">Uncategorised</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="section">
+                <div class="sec-hdr"><span class="sec-title">This month's spending</span><span class="sec-action" onclick="go(15)">Insights ›</span></div>
+                <div class="cat-bar-row">
+                    <div class="cat-item" onclick="go(15)">
+                        <div class="cat-row"><span class="cat-name">Food & Dining</span><span class="cat-nums">₹4,800 / ₹6,000</span></div>
+                        <div class="cat-track">
+                            <div class="cat-fill warn" style="width:80%"></div>
+                        </div>
+                    </div>
+                    <div class="cat-item" onclick="go(15)">
+                        <div class="cat-row"><span class="cat-name">Groceries</span><span class="cat-nums">₹2,800 / ₹3,500</span></div>
+                        <div class="cat-track">
+                            <div class="cat-fill" style="width:80%"></div>
+                        </div>
+                    </div>
+                    <div class="cat-item" onclick="go(15)">
+                        <div class="cat-row"><span class="cat-name">Commute</span><span class="cat-nums">₹1,400 / ₹2,000</span></div>
+                        <div class="cat-track">
+                            <div class="cat-fill" style="width:70%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="height:88px;flex-shrink:0"></div>
+            <div class="bnav">
+                <div class="ni">
+                    <div class="nico a"></div><span class="nlbl a">Home</span>
+                </div>
+                <div class="ni" onclick="go(13)">
+                    <div class="nico"></div><span class="nlbl">Transactions</span>
+                </div>
+                <div class="ni" onclick="go(15)">
+                    <div class="nico"></div><span class="nlbl">Insights</span>
+                </div>
+                <div class="ni" onclick="go(17)">
+                    <div class="nico"></div><span class="nlbl">My Money</span>
+                </div>
+            </div>
+        </div>
+        <!-- ══ S13 TRANSACTIONS ══ -->
+        <div class="screen" id="s13">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div style="padding:8px 16px 12px;flex-shrink:0">
+                <div class="page-title">Transactions</div>
+            </div>
+            <div class="search-row">
+                <div class="swrap"><span style="font-size:14px;color:#aaa">🔍</span><span class="sph">Search merchant or amount</span></div>
+                <div class="sort-btn"><span class="sl">Date ↓</span><span style="font-size:12px;color:#888">›</span></div>
+            </div>
+            <div class="filter-row">
+                <div class="chip on">All</div>
+                <div class="chip">Uncategorised</div>
+                <div class="chip">Food & Dining</div>
+                <div class="chip">Groceries</div>
+                <div class="chip">Shopping</div>
+            </div>
+            <div class="sum-line"><span class="sc">42 transactions</span><span class="st">₹18,800 total</span></div>
+            <div class="divider"></div>
+            <div class="tlist">
+                <div class="txn-card" onclick="go(14)">
+                    <div class="tico">🍔</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Zomato</span><span class="ta">₹320</span></div>
+                        <div class="tbot"><span class="tmeta">Today · UPI</span><span class="ctag">Food & Dining</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="openSh()">
+                    <div class="tico">💸</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">UPI · 98765XXXXX</span><span class="ta">₹2,500</span></div>
+                        <div class="tbot"><span class="tmeta">Today · UPI</span><span class="ctag u">Uncategorised</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="go(14)">
+                    <div class="tico">📦</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Amazon.in</span><span class="ta">₹1,499</span></div>
+                        <div class="tbot"><span class="tmeta">Yesterday · Credit card</span><span class="ctag">Shopping</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="go(14)">
+                    <div class="tico">🛒</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Fresh Mart Super</span><span class="ta">₹850</span></div>
+                        <div class="tbot"><span class="tmeta">Yesterday · UPI</span><span class="ctag">Groceries</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="openSh()">
+                    <div class="tico">🏋️</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Decathlon</span><span class="ta">₹3,200</span></div>
+                        <div class="tbot"><span class="tmeta">12 May · Credit card</span><span class="ctag u">Uncategorised</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="go(14)">
+                    <div class="tico">📱</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Airtel</span><span class="ta">₹1,000</span></div>
+                        <div class="tbot"><span class="tmeta">12 May · Auto-debit</span><span class="ctag">Subscriptions</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="go(14)">
+                    <div class="tico">🍔</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Swiggy</span><span class="ta">₹420</span></div>
+                        <div class="tbot"><span class="tmeta">11 May · UPI</span><span class="ctag">Food & Dining</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="bnav">
+                <div class="ni" onclick="go(11)">
+                    <div class="nico"></div><span class="nlbl">Home</span>
+                </div>
+                <div class="ni">
+                    <div class="nico a"></div><span class="nlbl a">Transactions</span>
+                </div>
+                <div class="ni" onclick="go(15)">
+                    <div class="nico"></div><span class="nlbl">Insights</span>
+                </div>
+                <div class="ni" onclick="go(17)">
+                    <div class="nico"></div><span class="nlbl">My Money</span>
+                </div>
+            </div>
+        </div>
+        <!-- ══ S14 TRANSACTION DETAIL ══ -->
+        <div class="screen" id="s14">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="tnav">
+                <div class="back-btn" onclick="goBack()"><span class="bico">‹</span> Transactions</div>
+                <span class="nav-title">Detail</span>
+                <div class="nsp"></div>
+            </div>
+            <div class="txn-detail-card">
+                <div class="td-top">
+                    <div class="td-ico"></div><span class="td-name">Zomato</span>
+                </div>
+                <div class="td-amt">₹320</div>
+                <div class="irow"><span class="ilbl">Date</span><span class="ival">Today, 14 May 2026</span></div>
+                <div class="irow"><span class="ilbl">Time</span><span class="ival">8:34 PM</span></div>
+                <div class="irow"><span class="ilbl">Payment</span><span class="ival">UPI</span></div>
+                <div class="irow"><span class="ilbl">Account</span><span class="ival">HDFC ••4821</span></div>
+                <div class="irow"><span class="ilbl">Reference</span><span class="ival">UPI/320141…</span></div>
+            </div>
+            <div class="fsec">
+                <div class="fg">
+                    <div class="flbl">Category</div>
+                    <div class="finp-f" style="display:flex;justify-content:space-between;cursor:pointer" onclick="openSh()"><span>Food & Dining</span><span style="color:#ccc">›</span></div>
+                </div>
+                <div class="fg">
+                    <div class="flbl">Note <span class="opt-lbl">(optional)</span></div>
+                    <div class="finp-e" style="height:72px;align-items:flex-start;padding-top:14px">Add a note about this transaction</div>
+                </div>
+            </div>
+            <div class="cta-row">
+                <div class="btn-cancel" onclick="goBack()"><span class="btn-cancel-lbl">Cancel</span></div>
+                <div class="btn-save"><span class="btn-save-lbl">Save changes</span></div>
+            </div>
+            <div class="del-area">
+                <div class="del-lnk" onclick="openDialog()">Delete transaction</div>
+            </div>
+        </div>
+        <!-- ══ S15 INSIGHTS ══ -->
+        <div class="screen" id="s15">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div style="padding:8px 16px 16px;flex-shrink:0">
+                <div class="page-title">Insights</div>
+            </div>
+            <div class="month-sel">
+                <div class="marrow">‹</div><span class="mlbl">May 2026</span>
+                <div class="marrow off">›</div>
+            </div>
+            <div style="padding:0 16px 24px;flex-shrink:0">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span style="font-size:16px;font-weight:600;color:#222">Spending breakdown</span><span style="font-size:14px;font-weight:700;color:#333">₹18,800 spent</span></div>
+                <div class="bar-chart">
+                    <div class="bar-row">
+                        <div class="bar-meta"><span class="bar-cat">Food & Dining</span><span class="bar-amt">₹4,800</span></div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:100%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="bar-meta"><span class="bar-cat">Transfer</span><span class="bar-amt">₹3,200</span></div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:67%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="bar-meta"><span class="bar-cat">Shopping</span><span class="bar-amt">₹3,200</span></div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:67%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="bar-meta"><span class="bar-cat">Groceries</span><span class="bar-amt">₹2,800</span></div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:58%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="bar-meta"><span class="bar-cat">Other</span><span class="bar-amt">₹2,400</span></div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:50%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="bar-meta"><span class="bar-cat">Commute</span><span class="bar-amt">₹1,400</span></div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:29%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="bar-meta"><span class="bar-cat">Subscriptions</span><span class="bar-amt">₹1,000</span></div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:21%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="height:1px;background:#f0f0f0;margin:0 16px 24px;flex-shrink:0"></div>
+            <div style="padding:0 16px 24px;flex-shrink:0">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:16px;font-weight:600;color:#222">Spending vs budget</span><span style="font-size:14px;font-weight:500;color:#aaa">Tap to drill down ›</span></div>
+                <div class="budget-list">
+                    <div class="brow" onclick="go(16)">
+                        <div class="bico">🍔</div>
+                        <div class="binfo">
+                            <div class="btop"><span class="bcat">Food & Dining</span><span class="bnums">₹4,800 / ₹6,000</span></div>
+                            <div class="btrack">
+                                <div class="bfill warn" style="width:80%"></div>
+                            </div>
+                        </div><span class="bchev">›</span>
+                    </div>
+                    <div class="brow" onclick="go(16)">
+                        <div class="bico">🛒</div>
+                        <div class="binfo">
+                            <div class="btop"><span class="bcat">Groceries</span><span class="bnums">₹2,800 / ₹3,500</span></div>
+                            <div class="btrack">
+                                <div class="bfill" style="width:80%"></div>
+                            </div>
+                        </div><span class="bchev">›</span>
+                    </div>
+                    <div class="brow" onclick="go(16)">
+                        <div class="bico">🚗</div>
+                        <div class="binfo">
+                            <div class="btop"><span class="bcat">Commute</span><span class="bnums">₹1,400 / ₹2,000</span></div>
+                            <div class="btrack">
+                                <div class="bfill" style="width:70%"></div>
+                            </div>
+                        </div><span class="bchev">›</span>
+                    </div>
+                    <div class="brow" onclick="go(16)">
+                        <div class="bico">👕</div>
+                        <div class="binfo">
+                            <div class="btop"><span class="bcat">Shopping</span><span class="bnums noset">No budget set</span></div>
+                            <div class="btrack"></div>
+                        </div><span class="bchev">›</span>
+                    </div>
+                    <div class="brow" onclick="go(16)">
+                        <div class="bico">📱</div>
+                        <div class="binfo">
+                            <div class="btop"><span class="bcat">Subscriptions</span><span class="bnums noset">No budget set</span></div>
+                            <div class="btrack"></div>
+                        </div><span class="bchev">›</span>
+                    </div>
+                </div>
+            </div>
+            <div style="height:88px;flex-shrink:0"></div>
+            <div class="bnav">
+                <div class="ni" onclick="go(11)">
+                    <div class="nico"></div><span class="nlbl">Home</span>
+                </div>
+                <div class="ni" onclick="go(13)">
+                    <div class="nico"></div><span class="nlbl">Transactions</span>
+                </div>
+                <div class="ni">
+                    <div class="nico a"></div><span class="nlbl a">Insights</span>
+                </div>
+                <div class="ni" onclick="go(17)">
+                    <div class="nico"></div><span class="nlbl">My Money</span>
+                </div>
+            </div>
+        </div>
+        <!-- ══ S16 CATEGORY DRILL DOWN ══ -->
+        <div class="screen" id="s16">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="tnav">
+                <div class="back-btn" onclick="goBack()"><span class="bico">‹</span> Insights</div>
+                <span class="nav-title">Food & Dining</span>
+                <div class="nsp"></div>
+            </div>
+            <div class="sum-card">
+                <div class="nr">
+                    <div class="nb">
+                        <div class="nl">Spent</div>
+                        <div class="nv">₹4,800</div>
+                    </div>
+                    <div class="nb right">
+                        <div class="nl">Budget</div>
+                        <div class="nv">₹6,000</div>
+                    </div>
+                </div>
+                <div class="pbar-bg">
+                    <div class="pbar-fill" style="width:80%"></div>
+                </div>
+                <div class="pmr"><span class="pmtxt">₹1,200 remaining</span><span class="pmtxt">80% of budget</span></div>
+            </div>
+            <div class="trend-card">
+                <div class="tr-row"><span class="tr-lbl">This month</span><span class="tr-val">₹4,800</span></div>
+                <div class="tr-div"></div>
+                <div class="tr-row"><span class="tr-lbl">Last month (Apr)</span><span class="tr-val">₹4,200</span></div>
+                <div class="tr-div"></div>
+                <div class="tr-cmp"><span class="tr-ico">↑</span><span class="tr-txt">₹600 more than April</span></div>
+                <div class="mini-chart">
+                    <div class="mb-wrap">
+                        <div class="mb" style="height:20px"></div><span class="mmon">Feb</span>
+                    </div>
+                    <div class="mb-wrap">
+                        <div class="mb" style="height:28px"></div><span class="mmon">Mar</span>
+                    </div>
+                    <div class="mb-wrap">
+                        <div class="mb" style="height:32px"></div><span class="mmon">Apr</span>
+                    </div>
+                    <div class="mb-wrap">
+                        <div class="mb cur" style="height:40px"></div><span class="mmon cur">May</span>
+                    </div>
+                </div>
+            </div>
+            <div style="padding:24px 16px 8px;display:flex;justify-content:space-between;flex-shrink:0"><span style="font-size:16px;font-weight:600;color:#222">Transactions this month</span><span style="font-size:14px;color:#888">8 transactions</span></div>
+            <div style="height:1px;background:#f0f0f0;margin:0 16px;flex-shrink:0"></div>
+            <div style="padding:8px 16px 32px;display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+                <div class="txn-card" onclick="go(14)">
+                    <div class="tico">🍔</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Zomato</span><span class="ta">₹320</span></div>
+                        <div class="tbot"><span class="tmeta">Today · UPI</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="go(14)">
+                    <div class="tico">🍔</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Swiggy</span><span class="ta">₹420</span></div>
+                        <div class="tbot"><span class="tmeta">11 May · UPI</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="go(14)">
+                    <div class="tico">🍽️</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Meghana Foods</span><span class="ta">₹860</span></div>
+                        <div class="tbot"><span class="tmeta">10 May · UPI</span></div>
+                    </div>
+                </div>
+                <div class="txn-card" onclick="go(14)">
+                    <div class="tico">🍽️</div>
+                    <div class="tinfo">
+                        <div class="ttop"><span class="tm">Social Indiranagar</span><span class="ta">₹1,080</span></div>
+                        <div class="tbot"><span class="tmeta">1 May · Credit card</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ══ S17 MY MONEY ══ -->
+        <div class="screen" id="s17">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div style="padding:8px 16px 16px;flex-shrink:0">
+                <div class="page-title">My Money</div>
+            </div>
+            <div class="surplus-card">
+                <div class="sc-eyebrow">This month so far</div>
+                <div class="sc-row">
+                    <div class="sc-block">
+                        <div class="sc-lbl">Remaining</div>
+                        <div class="sc-val">₹31,200</div>
+                    </div>
+                    <div class="sc-block right">
+                        <div class="sc-lbl">Days left</div>
+                        <div class="sc-val">14</div>
+                    </div>
+                </div>
+                <div class="sc-sub">At your current spend rate you could save ₹31,200 this month.</div>
+                <div class="sc-btn" onclick="go(18)"><span class="sc-btn-lbl">Move to savings ›</span></div>
+            </div>
+            <div style="padding:0 16px 24px;flex-shrink:0">
+                <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span style="font-size:16px;font-weight:600;color:#222">Savings pots</span><span style="font-size:14px;font-weight:500;color:#555;text-decoration:underline;cursor:pointer" onclick="go(19)">Add pot ›</span></div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                    <div class="pot-card">
+                        <div class="pot-top"><span class="pot-name">Himachal Trip ✈️</span><span class="pot-target">Goal · ₹25,000</span></div>
+                        <div class="pot-amounts"><span class="pot-saved">₹8,000 saved</span><span class="pot-pct">32% of goal</span></div>
+                        <div class="pot-track">
+                            <div class="pot-fill" style="width:32%"></div>
+                        </div>
+                    </div>
+                    <div class="add-card" onclick="go(19)"><span style="font-size:18px;color:#888">＋</span><span class="add-lbl">Create another savings pot</span></div>
+                </div>
+            </div>
+            <div style="height:1px;background:#f0f0f0;margin:0 16px 24px;flex-shrink:0"></div>
+            <div style="padding:0 16px 24px;flex-shrink:0">
+                <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span style="font-size:16px;font-weight:600;color:#222">Spending limits</span><span style="font-size:14px;font-weight:500;color:#555;text-decoration:underline;cursor:pointer" onclick="go(20)">Manage ›</span></div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                    <div class="limit-row" onclick="go(20)">
+                        <div class="lico">🍔</div>
+                        <div class="linfo">
+                            <div class="ltop"><span class="lcat">Food & Dining</span><span class="lnums">₹4,800 / ₹6,000</span></div>
+                            <div class="ltrack">
+                                <div class="lfill warn" style="width:80%"></div>
+                            </div>
+                        </div><span class="lchev">›</span>
+                    </div>
+                    <div class="limit-row" onclick="go(20)">
+                        <div class="lico">🛒</div>
+                        <div class="linfo">
+                            <div class="ltop"><span class="lcat">Groceries</span><span class="lnums">₹2,800 / ₹3,500</span></div>
+                            <div class="ltrack">
+                                <div class="lfill" style="width:80%"></div>
+                            </div>
+                        </div><span class="lchev">›</span>
+                    </div>
+                    <div class="limit-row" onclick="go(20)">
+                        <div class="lico">🚗</div>
+                        <div class="linfo">
+                            <div class="ltop"><span class="lcat">Commute</span><span class="lnums">₹1,400 / ₹2,000</span></div>
+                            <div class="ltrack">
+                                <div class="lfill" style="width:70%"></div>
+                            </div>
+                        </div><span class="lchev">›</span>
+                    </div>
+                    <div class="add-card" onclick="go(20)"><span style="font-size:18px;color:#888">＋</span><span class="add-lbl">Add a spending limit</span></div>
+                </div>
+            </div>
+            <div style="height:1px;background:#f0f0f0;margin:0 16px 24px;flex-shrink:0"></div>
+            <div class="invest-card" onclick="go(21)">
+                <div style="display:flex;flex-direction:column;gap:4px">
+                    <div style="font-size:16px;font-weight:600;color:#222">Investment options</div>
+                    <div style="font-size:14px;color:#888">Make your surplus work harder</div>
+                </div>
+                <span style="font-size:18px;color:#ccc">›</span>
+            </div>
+            <div style="height:88px;flex-shrink:0"></div>
+            <div class="bnav">
+                <div class="ni" onclick="go(11)">
+                    <div class="nico"></div><span class="nlbl">Home</span>
+                </div>
+                <div class="ni" onclick="go(13)">
+                    <div class="nico"></div><span class="nlbl">Transactions</span>
+                </div>
+                <div class="ni" onclick="go(15)">
+                    <div class="nico"></div><span class="nlbl">Insights</span>
+                </div>
+                <div class="ni">
+                    <div class="nico a"></div><span class="nlbl a">My Money</span>
+                </div>
+            </div>
+        </div>
+        <!-- ══ S18 SURPLUS MOMENT ══ -->
+        <div class="screen dark" id="s18">
+            <div class="sb light"><span>9:41</span><span>• • •</span></div>
+            <div class="sm-hero">
+                <div class="sm-eyebrow">End of May 2026</div>
+                <div class="sm-title">You had a great month, Raj.</div>
+                <div class="sm-sub">Here's what's left after all your spending this month.</div>
+            </div>
+            <div class="sm-surplus">
+                <div class="sm-lbl">Your surplus</div>
+                <div class="sm-num">₹31,200</div>
+                <div class="sm-meta">62% of your salary is still in your account.</div>
+            </div>
+            <div class="sm-breakdown">
+                <div class="sm-row"><span class="sm-rlbl">Salary</span><span class="sm-rval">₹50,000</span></div>
+                <div class="sm-row"><span class="sm-rlbl">Total spent</span><span class="sm-rval">₹18,800</span></div>
+                <div class="sm-row"><span class="sm-rlbl">Surplus</span><span class="sm-rval pos">₹31,200</span></div>
+            </div>
+            <div class="sm-action">
+                <div class="sm-albl">Move some to your savings pot?</div>
+                <div class="sm-pot">
+                    <div style="display:flex;flex-direction:column;gap:3px"><span class="sm-pname">Himachal Trip ✈️</span><span class="sm-pprog">₹8,000 saved · ₹17,000 to go</span></div>
+                    <div style="display:flex;align-items:center;gap:8px"><span class="sm-pamt">+ ₹5,000</span><span style="font-size:16px;color:#555">›</span></div>
+                </div>
+            </div>
+            <div class="sm-amt-wrap">
+                <span class="sm-pfx">₹</span>
+                <div style="display:flex;flex-direction:column;gap:2px"><span class="sm-aval">5,000</span><span class="sm-ahint">Tap to change amount</span></div>
+            </div>
+            <div class="sm-cta">
+                <div class="btn btn-white" onclick="go(17)"><span class="btn-white-lbl">Move ₹5,000 to savings ›</span></div>
+                <div class="skip-lnk" onclick="go(17)">Maybe later</div>
+            </div>
+        </div>
+        <!-- ══ S19 SAVINGS POT SETUP ══ -->
+        <div class="screen" id="s19">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="tnav">
+                <div class="back-btn" onclick="goBack()"><span class="bico">‹</span> My Money</div>
+                <span class="nav-title">New savings pot</span>
+                <div class="nsp"></div>
+            </div>
+            <div class="hero">
+                <div class="h1">What are you saving for?</div>
+                <div class="sub">Give your pot a name and set a goal. We'll track your progress.</div>
+            </div>
+            <div class="fsec">
+                <div class="fg">
+                    <div class="flbl">Pot name</div>
+                    <div class="finp-f">Himachal Trip</div>
+                </div>
+                <div class="fg">
+                    <div class="flbl">Target amount</div>
+                    <div class="amt-f">
+                        <div class="apfx-f">₹</div>
+                        <div class="ival-f">25,000</div>
+                    </div>
+                </div>
+                <div class="fg">
+                    <div class="flbl">Monthly contribution <span class="opt-lbl">(optional)</span></div>
+                    <div class="amt-f">
+                        <div class="apfx-f">₹</div>
+                        <div class="ival-f">5,000</div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin:16px 16px 0;background:#f5f5f5;border-radius:14px;padding:16px;flex-shrink:0;display:flex;flex-direction:column;gap:8px">
+                <div style="font-size:11px;font-weight:500;color:#999;text-transform:uppercase;letter-spacing:.06em">Preview</div>
+                <div style="font-size:18px;font-weight:700;color:#111">Himachal Trip ✈️</div>
+                <div style="font-size:14px;color:#888">₹0 saved · ₹25,000 goal</div>
+                <div style="height:8px;background:#e0e0e0;border-radius:4px;overflow:hidden">
+                    <div style="width:0%;height:100%;background:#555;border-radius:4px"></div>
+                </div>
+                <div style="font-size:14px;color:#aaa">At ₹5,000/month — goal in 5 months</div>
+            </div>
+            <div class="cta" style="padding-top:24px">
+                <div class="btn btn-dark" onclick="go(17)"><span class="btn-dark-lbl">Create pot</span></div>
+            </div>
+        </div>
+        <!-- ══ S20 ADD/EDIT CATEGORY ══ -->
+        <div class="screen" id="s20">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="tnav">
+                <div class="back-btn" onclick="goBack()"><span class="bico">‹</span> My Money</div>
+                <span class="nav-title">Edit category</span>
+                <div class="nsp"></div>
+            </div>
+            <div class="hero">
+                <div class="h1">Edit category</div>
+                <div class="sub">Update the name, icon, or spending limit.</div>
+            </div>
+            <div class="fsec">
+                <div class="fg">
+                    <div class="flbl">Category name & icon</div>
+                    <div style="display:flex;gap:12px;align-items:center">
+                        <div style="width:52px;height:52px;background:#fff;border:1.5px solid #333;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;cursor:pointer" onclick="openSh()">🍔</div>
+                        <div class="finp-f" style="flex:1">Food & Dining</div>
+                    </div>
+                </div>
+                <div class="fg">
+                    <div class="flbl">Spending limit <span class="opt-lbl">(optional)</span></div>
+                    <div class="amt-f">
+                        <div class="apfx-f">₹</div>
+                        <div class="ival-f">6,000</div>
+                    </div>
+                    <div style="font-size:13px;color:#aaa;margin-top:2px">We'll notify you when approaching this limit</div>
+                </div>
+            </div>
+            <div class="cta-row">
+                <div class="btn-cancel" onclick="goBack()"><span class="btn-cancel-lbl">Cancel</span></div>
+                <div class="btn-save" onclick="go(17)"><span class="btn-save-lbl">Save</span></div>
+            </div>
+            <div style="padding:12px 16px 0;display:flex;justify-content:center;flex-shrink:0">
+                <div class="del-lnk">Delete category</div>
+            </div>
+        </div>
+        <!-- ══ S21 INVESTMENT OPTIONS ══ -->
+        <div class="screen" id="s21">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="tnav">
+                <div class="back-btn" onclick="goBack()"><span class="bico">‹</span> My Money</div>
+                <span class="nav-title">Investment options</span>
+                <div class="nsp"></div>
+            </div>
+            <div class="hero">
+                <div class="h1">Make your surplus work harder</div>
+                <div class="sub">External services for putting your savings to work.</div>
+            </div>
+            <div class="disclaimer"><span style="font-size:16px;flex-shrink:0">ℹ️</span>
+                <div class="disc-txt"><b>Not financial advice.</b> These are links to regulated external platforms.</div>
+            </div>
+            <div style="padding:0 16px 8px;font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.07em;flex-shrink:0">Mutual funds</div>
+            <div class="opt-cards">
+                <div class="opt-card">
+                    <div class="opt-ico">📈</div>
+                    <div class="opt-info">
+                        <div class="opt-name">Zerodha Coin</div>
+                        <div class="opt-desc">Direct mutual funds with zero commission</div>
+                    </div>
+                    <div class="opt-right"><span class="opt-chev">›</span><span class="ext-badge">External</span></div>
+                </div>
+                <div class="opt-card">
+                    <div class="opt-ico">📊</div>
+                    <div class="opt-info">
+                        <div class="opt-name">Groww</div>
+                        <div class="opt-desc">Mutual funds, stocks, and fixed deposits</div>
+                    </div>
+                    <div class="opt-right"><span class="opt-chev">›</span><span class="ext-badge">External</span></div>
+                </div>
+            </div>
+            <div style="height:1px;background:#f0f0f0;margin:20px 16px;flex-shrink:0"></div>
+            <div style="padding:0 16px 8px;font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.07em;flex-shrink:0">Fixed returns</div>
+            <div class="opt-cards">
+                <div class="opt-card">
+                    <div class="opt-ico">🏦</div>
+                    <div class="opt-info">
+                        <div class="opt-name">Fixed Deposits</div>
+                        <div class="opt-desc">Compare FD rates across banks</div>
+                    </div>
+                    <div class="opt-right"><span class="opt-chev">›</span><span class="ext-badge">External</span></div>
+                </div>
+                <div class="opt-card">
+                    <div class="opt-ico">🛡️</div>
+                    <div class="opt-info">
+                        <div class="opt-name">Public Provident Fund</div>
+                        <div class="opt-desc">Government-backed, tax-saving savings</div>
+                    </div>
+                    <div class="opt-right"><span class="opt-chev">›</span><span class="ext-badge">External</span></div>
+                </div>
+            </div>
+            <div style="height:24px;flex-shrink:0"></div>
+            <div class="info-block">
+                <div class="info-row">
+                    <div class="info-dot"></div>
+                    <div class="info-txt">All links open in your browser. Paisa does not share your data with these platforms.</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-dot"></div>
+                    <div class="info-txt">Paisa earns no commission from these links.</div>
+                </div>
+            </div>
+            <div style="height:32px;flex-shrink:0"></div>
+        </div>
+        <!-- ══ S22 PROFILE ══ -->
+        <div class="screen" id="s22">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="page-header">
+                <div class="ph1">Profile</div>
+            </div>
+            <div class="profile-hero">
+                <div class="avatar">R</div>
+                <div class="profile-info">
+                    <div class="profile-name">Raj Kulkarni</div>
+                    <div class="profile-phone">+91 98765 XXXXX</div>
+                </div>
+                <div class="edit-lnk">Edit</div>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.07em;padding:0 16px 8px;flex-shrink:0">Data & accounts</div>
+            <div class="row-list">
+                <div class="row">
+                    <div class="row-left">
+                        <div class="row-ico">📱</div>
+                        <div class="row-lbl">Transaction import</div>
+                    </div>
+                    <div class="row-right"><span class="row-badge">SMS</span><span class="row-chev">›</span></div>
+                </div>
+                <div class="row">
+                    <div class="row-left">
+                        <div class="row-ico">📄</div>
+                        <div class="row-lbl">Upload bank statement</div>
+                    </div>
+                    <div class="row-right"><span class="row-chev">›</span></div>
+                </div>
+                <div class="row">
+                    <div class="row-left">
+                        <div class="row-ico">📤</div>
+                        <div class="row-lbl">Export my data</div>
+                    </div>
+                    <div class="row-right"><span class="row-chev">›</span></div>
+                </div>
+            </div>
+            <div class="sec-gap"></div>
+            <div style="font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.07em;padding:0 16px 8px;flex-shrink:0">Preferences</div>
+            <div class="row-list">
+                <div class="row" onclick="go(23)">
+                    <div class="row-left">
+                        <div class="row-ico">🔔</div>
+                        <div class="row-lbl">Notifications</div>
+                    </div>
+                    <div class="row-right"><span class="row-chev">›</span></div>
+                </div>
+                <div class="row" onclick="go(20)">
+                    <div class="row-left">
+                        <div class="row-ico">🏷️</div>
+                        <div class="row-lbl">Categories</div>
+                    </div>
+                    <div class="row-right"><span class="row-chev">›</span></div>
+                </div>
+            </div>
+            <div class="sec-gap"></div>
+            <div style="font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.07em;padding:0 16px 8px;flex-shrink:0">App</div>
+            <div class="row-list">
+                <div class="row">
+                    <div class="row-left">
+                        <div class="row-ico">🔒</div>
+                        <div class="row-lbl">Privacy policy</div>
+                    </div>
+                    <div class="row-right"><span class="row-chev">›</span></div>
+                </div>
+                <div class="row">
+                    <div class="row-left">
+                        <div class="row-ico">📋</div>
+                        <div class="row-lbl">Terms of service</div>
+                    </div>
+                    <div class="row-right"><span class="row-chev">›</span></div>
+                </div>
+            </div>
+            <div class="signout-area">
+                <div class="signout-lnk">Sign out</div>
+                <div class="version-txt">Paisa v1.0.0</div>
+            </div>
+        </div>
+        <!-- ══ S23 NOTIFICATIONS ══ -->
+        <div class="screen" id="s23">
+            <div class="sb"><span>9:41</span><span>• • •</span></div>
+            <div class="tnav">
+                <div class="back-btn" onclick="goBack()"><span class="bico">‹</span> Profile</div>
+            </div>
+            <div class="hero">
+                <div class="h1">Notifications</div>
+                <div class="sub">Choose what Paisa keeps you updated on.</div>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.07em;padding:0 16px 8px;flex-shrink:0">On by default</div>
+            <div class="notif-list">
+                <div class="notif-row">
+                    <div class="notif-info">
+                        <div class="notif-name">Salary credited</div>
+                        <div class="notif-desc">When your monthly salary hits your account</div>
+                    </div>
+                    <div class="tog on">
+                        <div class="tog-knob"></div>
+                    </div>
+                </div>
+                <div class="notif-row">
+                    <div class="notif-info">
+                        <div class="notif-name">Month-end summary</div>
+                        <div class="notif-desc">Your surplus recap on the last day of the month</div>
+                    </div>
+                    <div class="tog on">
+                        <div class="tog-knob"></div>
+                    </div>
+                </div>
+                <div class="notif-row">
+                    <div class="notif-info">
+                        <div class="notif-name">Uncategorised transactions</div>
+                        <div class="notif-desc">When transactions need your attention</div>
+                    </div>
+                    <div class="tog on">
+                        <div class="tog-knob"></div>
+                    </div>
+                </div>
+                <div class="notif-row">
+                    <div class="notif-info">
+                        <div class="notif-name">Weekly spending summary</div>
+                        <div class="notif-desc">A snapshot of your week every Sunday</div>
+                    </div>
+                    <div class="tog on">
+                        <div class="tog-knob"></div>
+                    </div>
+                </div>
+            </div>
+            <div style="height:8px;flex-shrink:0"></div>
+            <div style="font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.07em;padding:0 16px 8px;flex-shrink:0">Contextual</div>
+            <div class="notif-list">
+                <div class="notif-row">
+                    <div class="notif-info">
+                        <div class="notif-name">Approaching spending limit</div>
+                        <div class="notif-desc">When you're close to a category limit</div>
+                        <div class="notif-prereq">⚙️ Set a spending limit to activate</div>
+                    </div>
+                    <div class="tog off">
+                        <div class="tog-knob"></div>
+                    </div>
+                </div>
+                <div class="notif-row">
+                    <div class="notif-info">
+                        <div class="notif-name">Unusual spend detected</div>
+                        <div class="notif-desc">When a transaction is significantly above your average</div>
+                    </div>
+                    <div class="tog off">
+                        <div class="tog-knob"></div>
+                    </div>
+                </div>
+                <div class="notif-row">
+                    <div class="notif-info">
+                        <div class="notif-name">Savings milestone</div>
+                        <div class="notif-desc">When you hit a savings pot goal or milestone</div>
+                        <div class="notif-prereq">⚙️ Create a savings pot to activate</div>
+                    </div>
+                    <div class="tog off">
+                        <div class="tog-knob"></div>
+                    </div>
+                </div>
+            </div>
+            <div style="height:32px;flex-shrink:0"></div>
+        </div>
+    </div><!-- /screens -->
+    <!-- Label banner -->
+    <div class="label-banner">
+        <span id="screenLabel">Screen 1 of 23 — Sign Up</span>
+        <span id="screenHint">Tap to navigate</span>
+    </div>
+    <script>
+    var cur = 1,
+        hist = [1];
+    var labels = {
+        1: 'Screen 1 — Sign Up',
+        2: 'Screen 2 — OTP Verification',
+        3: 'Screen 3 — SMS Permission',
+        4: 'Screen 4 — Name Input',
+        5: 'Screen 5 — Manual Import',
+        6: 'Screen 6 — Salary Detection',
+        7: 'Screen 7 — Recurring Payments',
+        8: 'Screen 8 — Add Expense',
+        9: 'Screen 9 — Categorise',
+        10: 'Screen 10 — First Value Moment',
+        11: 'Screen 11 — Home (Active)',
+        13: 'Screen 13 — Transactions',
+        14: 'Screen 14 — Transaction Detail',
+        15: 'Screen 15 — Insights',
+        16: 'Screen 16 — Category Drill-Down',
+        17: 'Screen 17 — My Money',
+        18: 'Screen 18 — Surplus Moment',
+        19: 'Screen 19 — Savings Pot Setup',
+        20: 'Screen 20 — Add/Edit Category',
+        21: 'Screen 21 — Investment Options',
+        22: 'Screen 22 — Profile',
+        23: 'Screen 23 — Notification Preferences'
+    };
+    var hints = {
+        1: 'Tap Send OTP',
+        2: 'OTP pre-filled — tap Verify',
+        3: 'Tap Allow SMS',
+        4: 'Tap Continue',
+        5: 'Tap Continue',
+        6: 'Tap Yes',
+        7: 'Tap to confirm',
+        8: 'Tap Continue',
+        9: 'Tap Continue',
+        10: 'Tap Take me to dashboard',
+        11: 'Tap any card · Nav tabs work · Tap R for Profile',
+        13: 'Tap categorised = detail · Tap uncategorised = category sheet',
+        14: 'Tap Cancel to go back',
+        15: 'Tap a budget row to drill down',
+        16: 'Tap ‹ Insights to go back',
+        17: 'Tap any card to navigate',
+        18: 'Tap Move to savings',
+        19: 'Tap Create pot',
+        20: 'Tap Save',
+        21: 'Tap ‹ to go back',
+        22: 'Tap Notifications or Categories',
+        23: 'Tap ‹ to go back'
+    };
+    var totalScreens = 23;
+
+    function updateLabel(n) {
+        var el = document.getElementById('screenLabel');
+        var hint = document.getElementById('screenHint');
+        if (el) el.textContent = labels[n] || ('Screen ' + n);
+        if (hint) hint.textContent = hints[n] || '';
+        document.getElementById('pf').style.width = Math.max(4, (n / totalScreens) * 100) + '%';
+    }
+
+    function go(n) {
+        var cs = document.getElementById('s' + cur),
+            ns = document.getElementById('s' + n);
+        if (!ns || n === cur) return;
+        cs.classList.remove('active', 'back');
+        ns.classList.remove('back');
+        ns.classList.add('active');
+        hist.push(n);
+        cur = n;
+        updateLabel(n);
+    }
+
+    function goBack() {
+        if (hist.length <= 1) return;
+        hist.pop();
+        var p = hist[hist.length - 1];
+        var cs = document.getElementById('s' + cur),
+            ps = document.getElementById('s' + p);
+        cs.classList.remove('active', 'back');
+        ps.style.animation = 'none';
+        ps.classList.add('back', 'active');
+        setTimeout(function() { ps.style.animation = ''; }, 20);
+        cur = p;
+        updateLabel(p);
+    }
+
+    function openSh(title) {
+        document.getElementById('bshTitle').textContent = title || 'Select category';
+        document.getElementById('ovl').classList.add('vis');
+        document.getElementById('bsh').classList.add('vis');
+    }
+
+    function closeSh() {
+        document.getElementById('ovl').classList.remove('vis');
+        document.getElementById('bsh').classList.remove('vis');
+    }
+
+    function openDialog() {
+        document.getElementById('dlgOvl').classList.add('vis');
+    }
+
+    function closeDialog() {
+        document.getElementById('dlgOvl').classList.remove('vis');
+    }
+
+    updateLabel(1);
+    </script>
+</body>
+
+</html>
